@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS SAA-C03 Practice Quiz</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>AWS SAA-C03 Practice Quiz</h1>
+            <div class="progress-container hidden" id="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <div class="quiz-info hidden" id="quiz-info">
+                <span id="question-count">Question 1 of 0</span>
+                <span id="score-display">Score: 0</span>
+            </div>
+        </header>
+
+        <div id="start-screen" class="start-screen">
+            <h2>Select a Domain</h2>
+            <p>Choose a specific domain to practice or take the full quiz.</p>
+
+            <div class="start-options">
+                <label for="start-index">Start from Question #:</label>
+                <input type="number" id="start-index" min="1" placeholder="1" class="input-field">
+            </div>
+
+            <div class="domain-grid">
+                <button class="domain-card" data-domain="Design Secure Architectures">
+                    <span class="icon">🔒</span>
+                    <h3>Design Secure Architectures</h3>
+                </button>
+                <button class="domain-card" data-domain="Design Resilient Architectures">
+                    <span class="icon">🔄</span>
+                    <h3>Design Resilient Architectures</h3>
+                </button>
+                <button class="domain-card" data-domain="Design High-Performing Architectures">
+                    <span class="icon">🚀</span>
+                    <h3>Design High-Performing Architectures</h3>
+                </button>
+                <button class="domain-card" data-domain="Design Cost-Optimized Architectures">
+                    <span class="icon">💰</span>
+                    <h3>Design Cost-Optimized Architectures</h3>
+                </button>
+                <button class="domain-card full-quiz" data-domain="all">
+                    <span class="icon">📚</span>
+                    <h3>All Domains</h3>
+                </button>
+            </div>
+        </div>
+
+        <main class="quiz-container hidden">
+            <div id="question-container">
+                <h2 id="question-text">Loading question...</h2>
+                <div id="options-container" class="options-list">
+                    <!-- Options will be inserted here -->
+                </div>
+            </div>
+
+            <div id="feedback-container" class="feedback hidden">
+                <p id="feedback-text"></p>
+            </div>
+
+            <div class="controls">
+                <button id="submit-btn" class="btn primary-btn">Submit Answer</button>
+                <button id="next-btn" class="btn secondary-btn hidden">Next Question</button>
+            </div>
+        </main>
+
+        <div id="result-container" class="result-container hidden">
+            <h2>Quiz Completed!</h2>
+            <p>Your final score is: <span id="final-score"></span> / <span id="total-questions"></span></p>
+            <button id="restart-btn" class="btn primary-btn">Restart Quiz</button>
+        </div>
+
+        <footer>
+            <p>Based on open source practice tests.</p>
+        </footer>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
